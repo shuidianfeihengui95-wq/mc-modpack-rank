@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的世界整合包推荐榜 · 99 包</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1020;--panel:#141b30;--line:#243052;--text:#e6edf7;--dim:#93a1bd;--blue:#79c0ff;--gold:#ffd166;--green:#7ee787}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1b2a52 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
+header{padding:26px 16px 10px;text-align:center}
+h1{margin:0;font-size:22px;letter-spacing:.5px}
+.sub{color:var(--dim);font-size:12.5px;margin-top:6px;line-height:1.7}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:var(--dim)}
+.stat b{color:var(--text)}
+.tools{position:sticky;top:0;z-index:9;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);padding:10px 12px;border-bottom:1px solid var(--line);margin-top:14px}
+.search{width:100%;max-width:680px;margin:0 auto 8px;display:block;background:#0e1428;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+.search:focus{border-color:#3d5a99}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:980px;margin:0 auto}
+.chip{background:#0e1428;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;transition:.15s}
+.chip:hover{color:var(--text);border-color:#3d5a99}
+.chip.on{background:#233566;color:#fff;border-color:#3d5a99}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:14px 12px 40px;max-width:1220px;margin:0 auto}
+.card{background:linear-gradient(180deg,#161f38,#111831);border:1px solid var(--line);border-radius:14px;padding:12px 13px 10px;position:relative;overflow:hidden}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.rank{font-size:12px;color:var(--dim);letter-spacing:1px}
+.score{font-size:22px;font-weight:800;border:1.5px solid;border-radius:10px;padding:1px 8px;line-height:1.2}
+.star{font-size:11px;margin-left:2px;color:#ff9e64}
+.name{font-size:16px;font-weight:700;margin:8px 0 6px;line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:11px;color:var(--dim);background:#0d1326;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.tag.type{color:#c9d8ff;border-color:#2d437a}
+.tag.warn{color:#ff9e64;border-color:#5c3a1e;background:#22160c}
+.play{font-size:13px;color:#d6e0f5;margin-bottom:6px}
+.cmt{font-size:12.5px;color:var(--dim);line-height:1.55;min-height:36px}
+.bar{height:4px;background:#0d1326;border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.lnk{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.6;color:var(--dim)}
+.lnk .row{display:flex;gap:6px;align-items:flex-start;margin-top:3px}
+.lnk .k{flex:0 0 auto;background:#0d1326;border:1px solid var(--line);border-radius:5px;color:#c9d8ff;font-size:11px;padding:0 5px;line-height:17px;margin-top:1px}
+.lnk .v{word-break:break-all}
+.lnk a{color:var(--blue);text-decoration:none}
+.lnk a:hover{text-decoration:underline}
+.lnk .note{color:#7f8cae;margin-top:5px;word-break:break-all}
+.hidden{display:none!important}
+footer{color:#5c6a8c;font-size:11.5px;text-align:center;padding:0 16px 24px;line-height:1.7}
+.empty{text-align:center;color:var(--dim);padding:40px 0;grid-column:1/-1}
+</style></head>
+<body>
+<header>
+  <h1>🐳 我的世界整合包推荐榜</h1>
+  <div class="sub">小苏叶书单 99 包 · 10 分制「小鲸鱼综合推荐度」<br>分数 = 设计创意 + 引导节奏 + 优化稳定 − 堆料/肝度/烂尾；带 ＊ 为资料少、含推断</div>
+  <div class="stats"><span class="stat">共 <b>99</b> 包</span><span class="stat">神仙档 ≥8.5 <b>9</b></span><span class="stat">能打 8.0–8.4 <b>23</b></span><span class="stat">普通 7.0–7.9 <b>46</b></span><span class="stat">慎入 &lt;7.0 <b>21</b></span><span class="stat">无公开直链 <b>2</b></span></div>
+</header>
+<div class="tools">
+  <input id="q" class="search" placeholder="搜索包名、玩法或评价…">
+  <div class="chips"><button class="chip on" data-t="全部">全部</button><button class="chip" data-t="宝可梦">宝可梦</button><button class="chip" data-t="科技">科技</button><button class="chip" data-t="经营">经营</button><button class="chip" data-t="机械动力">机械动力</button><button class="chip" data-t="冒险">冒险</button><button class="chip" data-t="休闲">休闲</button><button class="chip" data-t="匠魂">匠魂</button><button class="chip" data-t="搜打撤">搜打撤</button><button class="chip" data-t="生存">生存</button><button class="chip" data-t="肉鸽">肉鸽</button><button class="chip" data-t="合作">合作</button><button class="chip" data-t="混合">混合</button></div>
+</div>
+<main class="grid" id="grid">
+<div class="card" data-type="宝可梦" data-name="方可梦：炽白真形" data-score="9" data-less="0">
+  <div class="top">
+    <div class="rank">#1</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">9.0</div>
+  </div>
+  <div class="name">方可梦：炽白真形</div>
+  <div class="tags"><span class="tag type">宝可梦</span><span class="tag">1.21.1</span></div>
+  <div class="play">宝可梦RPG八道馆+神兽</div>
+  <div class="cmt">“剧情演出拉满，完成度不像个人包”</div>
+  <div class="bar"><i style="width:90%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1562.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1562.html</a> （MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/41975/releases" target="_blank" rel="noopener">www.xyebbs.com/resources/41975/releases</a> （资源站页面，站外下载）</span></div>
+    <div class="note">备注：夸克网盘 https://www.tanggaoyun.com/community/detail.php?id=3189</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="格雷科技：新视野" data-score="9" data-less="0">
+  <div class="top">
+    <div class="rank">#2</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">9.0</div>
+  </div>
+  <div class="name">格雷科技：新视野</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.7.10</span></div>
+  <div class="play">3500+任务格雷长跑</div>
+  <div class="cmt">“11年打磨的硬核教科书，先交800小时”</div>
+  <div class="bar"><i style="width:90%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/0001.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/0001.html</a>（MC百科）；<a class="lk-a" href="https://www.gtnewhorizons.com/" target="_blank" rel="noopener">www.gtnewhorizons.com</a>（官网）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.gtnewhorizons.com/downloads/" target="_blank" rel="noopener">www.gtnewhorizons.com/downloads</a>（官方下载站）；<a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/gt-new-horizons/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/gt-new-horizons/f…</a>（CurseForge）</span></div>
+    <div class="note">备注：GitHub https://github.com/GTNewHorizons/GT-New-Horizons-Modpack</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="群峦格雷" data-score="8.8" data-less="0">
+  <div class="top">
+    <div class="rank">#3</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">8.8</div>
+  </div>
+  <div class="name">群峦格雷</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.20.1</span></div>
+  <div class="play">群峦生存+格雷工业</div>
+  <div class="cmt">“硬核劝退，每一步进度扎实得服气”</div>
+  <div class="bar"><i style="width:88%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1328.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1328.html</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/terrafirmagreg-modern/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/terrafirmagreg-mo…</a>（CurseForge）</span></div>
+    <div class="note">备注：全名《群峦格雷：现代版》TerraFirmaGreg-Modern</div>
+  </div>
+</div>
+<div class="card" data-type="经营" data-name="奇妙商店物语" data-score="8.7" data-less="0">
+  <div class="top">
+    <div class="rank">#4</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">8.7</div>
+  </div>
+  <div class="name">奇妙商店物语</div>
+  <div class="tags"><span class="tag type">经营</span><span class="tag">1.21.1</span></div>
+  <div class="play">租铺开餐厅管员工研新菜</div>
+  <div class="cmt">“原创度九成，模拟经营比原版精致”</div>
+  <div class="bar"><i style="width:87%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/wss/versions" target="_blank" rel="noopener">bbsmc.net/modpack/wss/versions</a> （BBSMC）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/wss/versions" target="_blank" rel="noopener">bbsmc.net/modpack/wss/versions</a> （BBSMC资源页面，站内下载）</span></div>
+    <div class="note">备注：夸克网盘 https://www.tanggaoyun.com/community/detail.php?id=3777 ；作者 merlin204</div>
+  </div>
+</div>
+<div class="card" data-type="机械动力" data-name="黄铜协奏曲" data-score="8.6" data-less="0">
+  <div class="top">
+    <div class="rank">#5</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">8.6</div>
+  </div>
+  <div class="name">黄铜协奏曲</div>
+  <div class="tags"><span class="tag type">机械动力</span><span class="tag">1.20.1</span></div>
+  <div class="play">机械动力工业直通太空电梯</div>
+  <div class="cmt">“把机械动力做成异星工厂，配得上野心”</div>
+  <div class="bar"><i style="width:86%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1080.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1080.html</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/create-the-brass-concerto/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/create-the-brass-…</a>（CurseForge）</span></div>
+    <div class="note">备注：亦名 Create: The Brass Concerto</div>
+  </div>
+</div>
+<div class="card" data-type="经营" data-name="迷雾农庄2" data-score="8.6" data-less="0">
+  <div class="top">
+    <div class="rank">#6</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">8.6</div>
+  </div>
+  <div class="name">迷雾农庄2</div>
+  <div class="tags"><span class="tag type">经营</span><span class="tag">1.20.1</span></div>
+  <div class="play">白天种田经营夜里点灯驱鬼</div>
+  <div class="cmt">“恐怖经营缝得顺，完整地图另收费”</div>
+  <div class="bar"><i style="width:86%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/14642" target="_blank" rel="noopener">www.xyebbs.com/resources/14642</a> （资源站XyeBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/14642/downloads" target="_blank" rel="noopener">www.xyebbs.com/resources/14642/downloads</a> （资源站页面）</span></div>
+    <div class="note">备注：夸克网盘 https://www.tanggaoyun.com/community/detail.php?id=3591 ；需专属地图（爱发电购买）</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="秘法漫纪" data-score="8.6" data-less="0">
+  <div class="top">
+    <div class="rank">#7</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">8.6</div>
+  </div>
+  <div class="name">秘法漫纪</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">铁魔法+诡厄巫法魔法冒险</div>
+  <div class="cmt">“引导细更新勤，魔法体系堆太满”</div>
+  <div class="bar"><i style="width:86%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1470" target="_blank" rel="noopener">www.mcmod.cn/modpack/1470</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="http://www.mcxiaocheng.top/detail/modpacks/1943" target="_blank" rel="noopener">www.mcxiaocheng.top/detail/modpacks/1943</a>（资源站页面，迅雷/夸克网盘）</span></div>
+    <div class="note">备注：服务端夸克页 https://www.tanggaoyun.com/community/detail.php?id=2434 ；XyeBBS页 https://www.xyebbs.com/resources/40390</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="涅槃" data-score="8.6" data-less="1">
+  <div class="top">
+    <div class="rank">#8</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">8.6<span class="star">＊</span></div>
+  </div>
+  <div class="name">涅槃</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">铁魔法高难Boss机制重构</div>
+  <div class="cmt">“Boss演出卷到飞起，难度也卷”</div>
+  <div class="bar"><i style="width:86%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1418.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1418.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">资源站页面 <a class="lk-a" href="https://www.xyebbs.com/resources/37418/releases?releaseLabel=0.3%20%e5%86%8d%e6%97%a0%e5%9b%9e%e5%a4%b4%e4%b9%8b%e6%97%a5" target="_blank" rel="noopener">www.xyebbs.com/resources/37418/releases?releaseLabel=0.…</a></span></div>
+    <div class="note">备注：站外下载；服务端仅QQ群1018021087；新版用懒人包/导入包</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="新星世界工程：世界" data-score="8.5" data-less="0">
+  <div class="top">
+    <div class="rank">#9</div>
+    <div class="score" style="color:#ffd166;border-color:#ffd166">8.5</div>
+  </div>
+  <div class="name">新星世界工程：世界</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.12.2</span></div>
+  <div class="play">200+模组原创机器双线毕业</div>
+  <div class="cmt">“国产老版本标杆，毕业线至今没收尾”</div>
+  <div class="bar"><i style="width:85%;background:#ffd166"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/784.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/784.html</a>（MC百科）；<a class="lk-a" href="https://bbsmc.net/modpack/novaengineering-world" target="_blank" rel="noopener">bbsmc.net/modpack/novaengineering-world</a>（资源站BBSMC）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://pan.baidu.com/share/init?surl=Hye0eOFGjTu0JGEhPkeZKw&amp;pwd=nova" target="_blank" rel="noopener">pan.baidu.com/share/init?surl=Hye0eOFGjTu0JGEhPkeZKw&amp;pw…</a>（百度网盘）</span></div>
+    <div class="note">备注：提取码 nova；另有夸克/微云/OneDrive 分流</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="香草纪元：食旅纪行" data-score="8.4" data-less="0">
+  <div class="top">
+    <div class="rank">#10</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.4</div>
+  </div>
+  <div class="name">香草纪元：食旅纪行</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.20.1</span></div>
+  <div class="play">农夫乐事为核心种田做饭</div>
+  <div class="cmt">“四千种食物+引导优化都在线”</div>
+  <div class="bar"><i style="width:84%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1095.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1095.html</a>（MC百科）、<a class="lk-a" href="https://bbsmc.net/modpack/vefc" target="_blank" rel="noopener">bbsmc.net/modpack/vefc</a>（BBSMC/B站发布页）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/vefc" target="_blank" rel="noopener">bbsmc.net/modpack/vefc</a>（资源站页面，内含各版本下载）</span></div>
+    <div class="note">备注：免费；B站发布视频 BV14dKTegEKo；另有 https://www.mcpack.net/modpacks/vefc；作者在爱发电（afdian）上提供测试版</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="新生异土" data-score="8.4" data-less="0">
+  <div class="top">
+    <div class="rank">#11</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.4</div>
+  </div>
+  <div class="name">新生异土</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">转生史莱姆选种族进化</div>
+  <div class="cmt">“更新猛引导稳，随机开局劝退”</div>
+  <div class="bar"><i style="width:84%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1376.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1376.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">CurseForge <a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/tensura-neo-otherworld" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/tensura-neo-other…</a></span></div>
+    <div class="note">备注：文件页分客户端/服务端；另见 https://www.mcbbs.co/forum.php?mod=viewthread&amp;tid=4852</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="GTL" data-score="8.4" data-less="0">
+  <div class="top">
+    <div class="rank">#12</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.4</div>
+  </div>
+  <div class="name">GTL</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.20.1</span></div>
+  <div class="play">降难度高版本格雷全流程</div>
+  <div class="cmt">“萌新入坑格雷最优解，“休闲”打引号”</div>
+  <div class="bar"><i style="width:84%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/gregtech-leisure" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/gregtech-leisure</a>（CurseForge）；<a class="lk-a" href="https://github.com/nutant233/GregTech-Leisure" target="_blank" rel="noopener">github.com/nutant233/GregTech-Leisure</a>（GitHub）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/gregtech-leisure/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/gregtech-leisure/…</a>（CurseForge）；<a class="lk-a" href="https://pan.quark.cn/s/d13f899cdab5" target="_blank" rel="noopener">pan.quark.cn/s/d13f899cdab5</a>（夸克网盘）</span></div>
+    <div class="note">备注：官方Wiki https://gtl.huijiwiki.com/wiki/%E9%A6%96%E9%A1%B5</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="阿卡迪亚的天启" data-score="8.3" data-less="0">
+  <div class="top">
+    <div class="rank">#13</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.3</div>
+  </div>
+  <div class="name">阿卡迪亚的天启</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">史诗战斗+双路线剧情</div>
+  <div class="cmt">“剧情战斗两手抓，结构难找略扣分”</div>
+  <div class="bar"><i style="width:83%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/1432" target="_blank" rel="noopener">www.xyebbs.com/resources/1432</a>（XyeBBS资源站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="http://www.mcxiaocheng.top/detail/modpacks/60" target="_blank" rel="noopener">www.mcxiaocheng.top/detail/modpacks/60</a>（资源站页面，迅雷/夸克网盘扫码）</span></div>
+    <div class="note">备注：XyeBBS为原发布页；另见 tanggaoyun.com/community/detail.php?id=2827（夸克免费）</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="登神者：天阶咏叹" data-score="8.3" data-less="0">
+  <div class="top">
+    <div class="rank">#14</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.3</div>
+  </div>
+  <div class="name">登神者：天阶咏叹</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">诡厄巫法1900任务+120Boss</div>
+  <div class="cmt">“任务量卷到天际，超长线易疲劳”</div>
+  <div class="bar"><i style="width:83%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1260.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1260.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">资源站页面 <a class="lk-a" href="http://www.mcxiaocheng.top/detail/modpacks/1750" target="_blank" rel="noopener">www.mcxiaocheng.top/detail/modpacks/1750</a></span></div>
+    <div class="note">备注：迅雷/夸克网盘；站内写作“天阶永叹”</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="锻造之旅：无尽征途" data-score="8.3" data-less="1">
+  <div class="top">
+    <div class="rank">#15</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.3<span class="star">＊</span></div>
+  </div>
+  <div class="name">锻造之旅：无尽征途</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">Tetra锻造+肉鸽爬塔</div>
+  <div class="cmt">“循环上头，空岛看脸红黑全靠脸”</div>
+  <div class="bar"><i style="width:83%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1396.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1396.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">资源站页面 <a class="lk-a" href="https://www.xyebbs.com/resources/1477/releases?releaseLabel=%e9%94%bb%e9%80%a0%e4%b9%8b%e6%97%85%e6%97%a0%e5%b0%bd%e5%be%81%e9%80%940.4" target="_blank" rel="noopener">www.xyebbs.com/resources/1477/releases?releaseLabel=%e9…</a></span></div>
+    <div class="note">备注：另见 https://www.mcpack.net/modpacks/dzzl-rouge-updates</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="亡者世界" data-score="8.3" data-less="0">
+  <div class="top">
+    <div class="rank">#16</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.3</div>
+  </div>
+  <div class="name">亡者世界</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">都市丧尸末日搜刮建基地</div>
+  <div class="cmt">“沉浸感顶尖，后期平衡靠补丁”</div>
+  <div class="bar"><i style="width:83%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">CurseForge <a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/deceasedcraft" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/deceasedcraft</a>（另有 BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/deceasedcraft" target="_blank" rel="noopener">bbsmc.net/modpack/deceasedcraft</a>）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v">CurseForge <a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/deceasedcraft" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/deceasedcraft</a>（另有夸克网盘 <a class="lk-a" href="https://pan.quark.cn/s/bea7465a194c" target="_blank" rel="noopener">pan.quark.cn/s/bea7465a194c</a>）</span></div>
+    <div class="note">备注：原名 DeceasedCraft，国外包</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="RLCraft 七咒版" data-score="8.3" data-less="0">
+  <div class="top">
+    <div class="rank">#17</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.3</div>
+  </div>
+  <div class="name">RLCraft 七咒版</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.12.2</span></div>
+  <div class="play">硬核生存+七宗罪诅咒</div>
+  <div class="cmt">“十年老配方，专治自信”</div>
+  <div class="bar"><i style="width:83%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">B站发布 <a class="lk-a" href="https://www.bilibili.com/video/BV1HP63Y3EcN" target="_blank" rel="noopener">www.bilibili.com/video/BV1HP63Y3EcN</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克 <a class="lk-a" href="https://pan.quark.cn/s/58a01e9dc23a" target="_blank" rel="noopener">pan.quark.cn/s/58a01e9dc23a</a> / 百度 <a class="lk-a" href="https://pan.baidu.com/s/1ab5LQN0ndrFm17fCaA7A9Q?pwd=s9wu" target="_blank" rel="noopener">pan.baidu.com/s/1ab5LQN0ndrFm17fCaA7A9Q?pwd=s9wu</a></span></div>
+    <div class="note">备注：实为「RLCraft Dregora 七咒任务整合包」，作者沐-熹，群719376052；3.3机械魔改 BV1fNZMBPEDh</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="剑与王国" data-score="8.2" data-less="0">
+  <div class="top">
+    <div class="rank">#18</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.2</div>
+  </div>
+  <div class="name">剑与王国</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">模拟殖民地+百年战争</div>
+  <div class="cmt">“魔改深引导稳，后期军团战优化有坑”</div>
+  <div class="bar"><i style="width:82%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/snk" target="_blank" rel="noopener">bbsmc.net/modpack/snk</a> 【BBSMC】；<a class="lk-a" href="https://www.mcshuo.com/resource/23" target="_blank" rel="noopener">www.mcshuo.com/resource/23</a> 【McFun】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/snk" target="_blank" rel="noopener">bbsmc.net/modpack/snk</a> 【BBSMC站内下载，可免登录】</span></div>
+    <div class="note">备注：BBSMC 说明该整合包也可通过夸克网盘下载（作者有分成）；1.20.1 Forge，最新 1.22.1；MRPACK 与 CF 两种格式</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="神道传说" data-score="8.2" data-less="0">
+  <div class="top">
+    <div class="rank">#19</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.2</div>
+  </div>
+  <div class="name">神道传说</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">原创神道晋升到九阶半神</div>
+  <div class="cmt">“体系新鲜引导全，前期坐牢”</div>
+  <div class="bar"><i style="width:82%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1537.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1537.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">XyeBBS资源站页面 <a class="lk-a" href="https://www.xyebbs.com/resources/41090" target="_blank" rel="noopener">www.xyebbs.com/resources/41090</a>（站外网盘；另有 mcxiaocheng 页面 <a class="lk-a" href="https://www.mcxiaocheng.top/detail/modpacks/1843" target="_blank" rel="noopener">www.mcxiaocheng.top/detail/modpacks/1843</a>，迅雷/夸克网盘）</span></div>
+    <div class="note">备注：需通过网盘转存或下载</div>
+  </div>
+</div>
+<div class="card" data-type="机械动力" data-name="血族机械师" data-score="8.2" data-less="0">
+  <div class="top">
+    <div class="rank">#20</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.2</div>
+  </div>
+  <div class="name">血族机械师</div>
+  <div class="tags"><span class="tag type">机械动力</span><span class="tag">1.20.1/1.21.1</span></div>
+  <div class="play">血族传说+机械动力</div>
+  <div class="cmt">“两条线绞得紧，仍不离大杂烩套路”</div>
+  <div class="bar"><i style="width:82%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1335.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1335.html</a> （MC百科）／<a class="lk-a" href="https://www.xyebbs.com/resources/1444" target="_blank" rel="noopener">www.xyebbs.com/resources/1444</a> （资源站XyeBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/1444/releases" target="_blank" rel="noopener">www.xyebbs.com/resources/1444/releases</a> （资源站页面，站外下载）</span></div>
+    <div class="note">备注：夸克网盘 https://www.tanggaoyun.com/community/detail.php?id=4435 ；B站介绍 https://www.bilibili.com/video/BV1k4RmBrEZS</div>
+  </div>
+</div>
+<div class="card" data-type="机械动力" data-name="重度机械症" data-score="8.2" data-less="0">
+  <div class="top">
+    <div class="rank">#21</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.2</div>
+  </div>
+  <div class="name">重度机械症</div>
+  <div class="tags"><span class="tag type">机械动力</span><span class="tag">1.21.1</span></div>
+  <div class="play">慢节奏机械动力养老造车</div>
+  <div class="cmt">“优化节奏挑不出毛病，容易忘目标”</div>
+  <div class="bar"><i style="width:82%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/1116" target="_blank" rel="noopener">www.xyebbs.com/resources/1116</a>（资源站XyeBBS）；<a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/mechanomania" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/mechanomania</a>（CurseForge）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/mechanomania/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/mechanomania/files</a>（CurseForge）；<a class="lk-a" href="https://pan.quark.cn/s/e290a24d1a43" target="_blank" rel="noopener">pan.quark.cn/s/e290a24d1a43</a>（夸克网盘）</span></div>
+    <div class="note">备注：作者提供夸克网盘分流；mcmod 相关改动页 https://www.mcmod.cn/modpack/diff/0-557111.html</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="咒次元" data-score="8.2" data-less="0">
+  <div class="top">
+    <div class="rank">#22</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.2</div>
+  </div>
+  <div class="name">咒次元</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">自造法术四学派战斗</div>
+  <div class="cmt">“自造体系有诚意，轻量任务易迷路”</div>
+  <div class="bar"><i style="width:82%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1024.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1024.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">CurseForge <a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/spell-dimension" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/spell-dimension</a></span></div>
+    <div class="note">备注：另有GitHub https://github.com/Karashok-Leo/Spell-Dimension-Modpack、BBSMC https://bbsmc.net/modpack/spell-dimension、Wiki</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="诡厄使徒：诸神黄昏" data-score="8.1" data-less="0">
+  <div class="top">
+    <div class="rank">#23</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.1</div>
+  </div>
+  <div class="name">诡厄使徒：诸神黄昏</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">诡厄巫法续作战十柱魔神</div>
+  <div class="cmt">“重构能力有想法，内容偏重”</div>
+  <div class="bar"><i style="width:81%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1494" target="_blank" rel="noopener">www.mcmod.cn/modpack/1494</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/grk" target="_blank" rel="noopener">bbsmc.net/modpack/grk</a>（BBSMC页面，点下载进作者夸克网盘）</span></div>
+    <div class="note">备注：含客户端 .mrpack 与服务端 zip</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="灵感锅" data-score="8.1" data-less="0">
+  <div class="top">
+    <div class="rank">#24</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.1</div>
+  </div>
+  <div class="name">灵感锅</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">定制战斗+RPG职业奇幻冒险</div>
+  <div class="cmt">“创意原创拉满，470模组先劝退硬盘”</div>
+  <div class="bar"><i style="width:81%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.snm0516.aisee.tv/video/BV1f8t76XEsJ/" target="_blank" rel="noopener">www.snm0516.aisee.tv/video/BV1f8t76XEsJ</a> 【B站镜像，BV1f8t76XEsJ】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/linggango" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/linggango</a> 【CurseForge】</span></div>
+    <div class="note">备注：作者 Misanthropy，1.20.1 Forge；汉化资源（客户端、服务端网盘）https://pan.quark.cn/s/3586ef837a69、https://pan.quark.cn/s/ae7a4f65a27d（说明禁止转载二次分发）</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="宁然一隅" data-score="8.1" data-less="0">
+  <div class="top">
+    <div class="rank">#25</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.1</div>
+  </div>
+  <div class="name">宁然一隅</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.20.1</span></div>
+  <div class="play">种田做饭、追求并结婚</div>
+  <div class="cmt">“养老包里最用心的一款”</div>
+  <div class="bar"><i style="width:81%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/837.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/837.html</a>（MC百科）、<a class="lk-a" href="https://bbsmc.net/modpack/afop" target="_blank" rel="noopener">bbsmc.net/modpack/afop</a>（BBSMC）、<a class="lk-a" href="https://scarefree.cn/p9/" target="_blank" rel="noopener">scarefree.cn/p9</a>（作者页，pixelbbs 标注为转载地址）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/afop" target="_blank" rel="noopener">bbsmc.net/modpack/afop</a>（资源站页面）、<a class="lk-a" href="https://www.pixelbbs.cn/thread-1700-1-1.html" target="_blank" rel="noopener">www.pixelbbs.cn/thread-1700-1-1.html</a>（转载，夸克网盘）</span></div>
+    <div class="note">备注：免费；QQ群 189413895；转载页显示版本 1.10.4</div>
+  </div>
+</div>
+<div class="card" data-type="机械动力" data-name="齿轮盛宴" data-score="8" data-less="0">
+  <div class="top">
+    <div class="rank">#26</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.0</div>
+  </div>
+  <div class="name">齿轮盛宴</div>
+  <div class="tags"><span class="tag type">机械动力</span><span class="tag">1.20.1</span></div>
+  <div class="play">机械动力+农夫乐事+星际</div>
+  <div class="cmt">“做饭造厂兼得，部分版本卡顿”</div>
+  <div class="bar"><i style="width:80%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/create-delight-remake" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/create-delight-re…</a>（CurseForge）；<a class="lk-a" href="https://github.com/Jasons-impart/Create-Delight-Remake" target="_blank" rel="noopener">github.com/Jasons-impart/Create-Delight-Remake</a>（GitHub）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/create-delight-remake/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/create-delight-re…</a>（CurseForge）；GitHub Releases（GitHub）</span></div>
+    <div class="note">备注：测试版走 GitHub Releases；另见 mcshuo.com/resource/50、xyebbs.com/resources/898</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="幻想物语：RE" data-score="8" data-less="0">
+  <div class="top">
+    <div class="rank">#27</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.0</div>
+  </div>
+  <div class="name">幻想物语：RE</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">矿战斗+剧情养成经营RPG</div>
+  <div class="cmt">“养老扎实，底层重做易数值崩”</div>
+  <div class="bar"><i style="width:80%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/493" target="_blank" rel="noopener">www.xyebbs.com/resources/493</a>（XyeBBS资源站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/493" target="_blank" rel="noopener">www.xyebbs.com/resources/493</a>（资源站页面，站外下载）</span></div>
+    <div class="note">备注：未查到独立直链</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="瓦尔基里大冒险2：海权论" data-score="8" data-less="0">
+  <div class="top">
+    <div class="rank">#28</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.0</div>
+  </div>
+  <div class="name">瓦尔基里大冒险2：海权论</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">拼舰造炮开放世界海战</div>
+  <div class="cmt">“创意独一份，不看教程必翻船”</div>
+  <div class="bar"><i style="width:80%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/the-adventure-of-valkyriens-2" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/the-adventure-of-…</a> （CurseForge）／<a class="lk-a" href="https://www.xyebbs.com/resources/27651" target="_blank" rel="noopener">www.xyebbs.com/resources/27651</a> （资源站XyeBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/res-id/TAOV2/releases" target="_blank" rel="noopener">www.xyebbs.com/res-id/TAOV2/releases</a> （资源站页面，站内/站外下载）</span></div>
+    <div class="note">备注：评论区多次反映下载链打不开；网盘不明；社群要求 v2.3c 群文件</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="我独自升级：重燃" data-score="8" data-less="0">
+  <div class="top">
+    <div class="rank">#29</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.0</div>
+  </div>
+  <div class="name">我独自升级：重燃</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1/1.21.1</span></div>
+  <div class="play">E级猎人刷地牢晋升君主</div>
+  <div class="cmt">“升级爽感拿捏，后期数值割草”</div>
+  <div class="bar"><i style="width:80%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1143.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1143.html</a> 【MC百科】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/solo-leveling-reawakening" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/solo-leveling-rea…</a> 【CurseForge，该地址是根据 GDLauncher 标注的 CurseForge ID #solo-leveling-reawakening 拼出的完整地址，未直接打开验证】</span></div>
+    <div class="note">备注：整合包名 Solo Leveling - Reawakening，作者 ProFake、Sh4d0wJ0J0；汉化补丁 https://www.xyebbs.com/resources/1710；B站联机教程 BV1FnNtz3E4Y 附客户端打包网盘 https://pan.huang1111.cn/s/vVNWNCE 与 https://pan.baidu.com/s/1khM7aNEkMnNKPFIY6a4rXw?pwd=zhea；注意同名核心模组页为 curseforge.com/minecraft/mc-mods/solo-craft-reawakening</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="虚饰作品" data-score="8" data-less="1">
+  <div class="top">
+    <div class="rank">#30</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.0<span class="star">＊</span></div>
+  </div>
+  <div class="name">虚饰作品</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">饰品搭配+战斗交互魔改</div>
+  <div class="cmt">“系统堆得足，平衡靠频繁打补丁”</div>
+  <div class="bar"><i style="width:80%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1261.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1261.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">资源站页面 <a class="lk-a" href="https://www.xyebbs.com/resources/1343/releases?releaseLabel=1.4.2-%e6%97%85%e7%a8%8b%e7%9a%84%e4%b8%ad%e7%82%b9" target="_blank" rel="noopener">www.xyebbs.com/resources/1343/releases?releaseLabel=1.4…</a></span></div>
+    <div class="note">备注：站外下载</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="阳光谷物语" data-score="8" data-less="0">
+  <div class="top">
+    <div class="rank">#31</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.0</div>
+  </div>
+  <div class="name">阳光谷物语</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.20.1</span></div>
+  <div class="play">星露谷式种田经商</div>
+  <div class="cmt">“最像星露谷，白天跳不过+终局弱”</div>
+  <div class="bar"><i style="width:80%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/society-sunlit-valley" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/society-sunlit-va…</a>（CurseForge）、<a class="lk-a" href="https://bbsmc.net/modpack/society-sunlit-valley" target="_blank" rel="noopener">bbsmc.net/modpack/society-sunlit-valley</a>（BBSMC，标题为“阳光谷”）、<a class="lk-a" href="https://www.mcmod.cn/post/6919.html" target="_blank" rel="noopener">www.mcmod.cn/post/6919.html</a>（MC百科说明）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/society-sunlit-valley/files/8830276" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/society-sunlit-va…</a>（CurseForge）、<a class="lk-a" href="https://bbsmc.net/modpack/society-sunlit-valley" target="_blank" rel="noopener">bbsmc.net/modpack/society-sunlit-valley</a>（资源站页面）</span></div>
+    <div class="note">备注：作者 Chakyl；B站汉化视频 BV1GLQdB3EYu 的简介里给出了 BBSMC 地址</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="勇者之章" data-score="8" data-less="0">
+  <div class="top">
+    <div class="rank">#32</div>
+    <div class="score" style="color:#7ee787;border-color:#7ee787">8.0</div>
+  </div>
+  <div class="name">勇者之章</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">枪械魔法多线硬核探索</div>
+  <div class="cmt">“引导难得完整，饰品多到头晕”</div>
+  <div class="bar"><i style="width:80%;background:#7ee787"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/chapter-of-yuusha-3" target="_blank" rel="noopener">bbsmc.net/modpack/chapter-of-yuusha-3</a> / MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1054.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1054.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">百度 <a class="lk-a" href="https://pan.baidu.com/s/1-Jq2YpV72qqQd9asTndbTg?pwd=yzzz" target="_blank" rel="noopener">pan.baidu.com/s/1-Jq2YpV72qqQd9asTndbTg?pwd=yzzz</a> （BBSMC）/ 夸克 <a class="lk-a" href="https://pan.quark.cn/s/69d4f86655fa" target="_blank" rel="noopener">pan.quark.cn/s/69d4f86655fa</a> （v3.14.0）</span></div>
+    <div class="note">备注：现名「勇者之章Ⅲ」</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="齿轮与腐肉" data-score="7.9" data-less="1">
+  <div class="top">
+    <div class="rank">#33</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.9<span class="star">＊</span></div>
+  </div>
+  <div class="name">齿轮与腐肉</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">机械动力×真菌废土搜打撤</div>
+  <div class="cmt">“创意足门槛高，劝退轻度玩家”</div>
+  <div class="bar"><i style="width:79%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">McFun <a class="lk-a" href="https://www.mcshuo.com/resource/522" target="_blank" rel="noopener">www.mcshuo.com/resource/522</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克网盘 <a class="lk-a" href="https://pan.quark.cn/s/8d883d4a4b2f" target="_blank" rel="noopener">pan.quark.cn/s/8d883d4a4b2f</a>（B站视频简介）；另资源站 <a class="lk-a" href="https://www.xyebbs.com/resources/1206/releases?releaseLabel=%e9%bd%bf%e8%bd%ae%e4%b8%8e%e8%85%90%e8%82%890.48%ef%bc%88%e6%80%a7%e8%83%bd%e4%bc%98%e5%8c%96%ef%bc%8cBUG%e4%bf%ae%e5%a4%8d%ef%bc%89" target="_blank" rel="noopener">www.xyebbs.com/resources/1206/releases?releaseLabel=%e9…</a></span></div>
+    <div class="note">备注：站外/网盘</div>
+  </div>
+</div>
+<div class="card" data-type="匠魂" data-name="工匠：技艺革新" data-score="7.9" data-less="0">
+  <div class="top">
+    <div class="rank">#34</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.9</div>
+  </div>
+  <div class="name">工匠：技艺革新</div>
+  <div class="tags"><span class="tag type">匠魂</span><span class="tag">1.19.2</span></div>
+  <div class="play">匠魂3主轴230+材料打Boss</div>
+  <div class="cmt">“匠魂党狂喜，非匠魂党头大”</div>
+  <div class="bar"><i style="width:79%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/989.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/989.html</a>（MC百科）；<a class="lk-a" href="https://bbsmc.net/modpack/cti" target="_blank" rel="noopener">bbsmc.net/modpack/cti</a>（资源站BBSMC）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/cti" target="_blank" rel="noopener">bbsmc.net/modpack/cti</a>（资源站页面）</span></div>
+    <div class="note">备注：官方Wiki https://technological.gitbook.io/cti；另见 mcshuo.com/resource/49</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="终焉决斗 NW" data-score="7.9" data-less="0">
+  <div class="top">
+    <div class="rank">#35</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.9</div>
+  </div>
+  <div class="name">终焉决斗 NW</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">只狼式史诗战斗Boss对决</div>
+  <div class="cmt">“靠操作定胜负，硬核劝退手残”</div>
+  <div class="bar"><i style="width:79%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://gulubbs.com/index.php/upload/tmp/?thread-164.htm" target="_blank" rel="noopener">gulubbs.com/index.php/upload/tmp/?thread-164.htm</a>（GuluBBS资源站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="http://www.mcxiaocheng.top/detail/modpacks/1790" target="_blank" rel="noopener">www.mcxiaocheng.top/detail/modpacks/1790</a>（资源站页面，迅雷/夸克网盘）</span></div>
+    <div class="note">备注：服务端夸克页 https://www.tanggaoyun.com/community/detail.php?id=3863</div>
+  </div>
+</div>
+<div class="card" data-type="匠魂" data-name="东方匠魂传" data-score="7.8" data-less="0">
+  <div class="top">
+    <div class="rank">#36</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.8</div>
+  </div>
+  <div class="name">东方匠魂传</div>
+  <div class="tags"><span class="tag type">匠魂</span><span class="tag">1.20.1</span></div>
+  <div class="play">车万主题匠魂魔法冒险</div>
+  <div class="cmt">“东方粉丝盛宴，圈外人被设定劝退”</div>
+  <div class="bar"><i style="width:78%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1070.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1070.html</a>（MC百科）；<a class="lk-a" href="https://www.xyebbs.com/resources/867" target="_blank" rel="noopener">www.xyebbs.com/resources/867</a>（资源站XyeBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/867/releases" target="_blank" rel="noopener">www.xyebbs.com/resources/867/releases</a>（资源站页面，站内/站外下载）</span></div>
+    <div class="note">备注：部分版本仅站外下载</div>
+  </div>
+</div>
+<div class="card" data-type="搜打撤" data-name="猎杀：历史1949" data-score="7.8" data-less="0">
+  <div class="top">
+    <div class="rank">#37</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.8</div>
+  </div>
+  <div class="name">猎杀：历史1949</div>
+  <div class="tags"><span class="tag type">搜打撤</span><span class="tag">1.20.1</span></div>
+  <div class="play">猎杀对决式PVE赏金搜打撤</div>
+  <div class="cmt">“闭环打磨得挺好，慢节奏不人人咽得下”</div>
+  <div class="bar"><i style="width:78%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/mc-1949" target="_blank" rel="noopener">bbsmc.net/modpack/mc-1949</a> 【BBSMC】；<a class="lk-a" href="https://www.xyebbs.com/res-id/hunt-history-1949" target="_blank" rel="noopener">www.xyebbs.com/res-id/hunt-history-1949</a> 【XyeBBS】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://pan.quark.cn/s/fc2201e61395" target="_blank" rel="noopener">pan.quark.cn/s/fc2201e61395</a> 【夸克网盘】；<a class="lk-a" href="https://pan.xunlei.com/s/VP5DfyWwd7QrV8RCyn94SiFSA1?pwd=ef62" target="_blank" rel="noopener">pan.xunlei.com/s/VP5DfyWwd7QrV8RCyn94SiFSA1?pwd=ef62</a> 【迅雷网盘】</span></div>
+    <div class="note">备注：正式版也可以从交流QQ群文件中获取；更新视频 BV1uLxr6eEkk</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="魔法金属" data-score="7.8" data-less="0">
+  <div class="top">
+    <div class="rank">#38</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.8</div>
+  </div>
+  <div class="name">魔法金属</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.7.10</span></div>
+  <div class="play">老牌RPG副本养殖全能</div>
+  <div class="cmt">“内容像独立游戏，老版本肝到吓人”</div>
+  <div class="bar"><i style="width:78%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">官网 <a class="lk-a" href="https://www.manametal.net/" target="_blank" rel="noopener">www.manametal.net</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">官网下载页 <a class="lk-a" href="https://www.manametal.net/download" target="_blank" rel="noopener">www.manametal.net/download</a></span></div>
+    <div class="note">备注：官方启动器/多平台</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="逆转未来" data-score="7.8" data-less="0">
+  <div class="top">
+    <div class="rank">#39</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.8</div>
+  </div>
+  <div class="name">逆转未来</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">锚点穿越改写历史</div>
+  <div class="cmt">“定制流派有新意，数值放飞无双”</div>
+  <div class="bar"><i style="width:78%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/bff" target="_blank" rel="noopener">bbsmc.net/modpack/bff</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">BBSMC资源站页面 <a class="lk-a" href="https://bbsmc.net/modpack/bff" target="_blank" rel="noopener">bbsmc.net/modpack/bff</a></span></div>
+    <div class="note">备注：BBSMC 为主要发布页</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="农场物语" data-score="7.8" data-less="0">
+  <div class="top">
+    <div class="rank">#40</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.8</div>
+  </div>
+  <div class="name">农场物语</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.20.1</span></div>
+  <div class="play">Let's Do 原版扩展种田</div>
+  <div class="cmt">“酒和奶酪精致，手感还是原版味”</div>
+  <div class="bar"><i style="width:78%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/ft-wt" target="_blank" rel="noopener">bbsmc.net/modpack/ft-wt</a>（BBSMC，Forge 版）、<a class="lk-a" href="https://bbsmc.net/modpack/farmingtales" target="_blank" rel="noopener">bbsmc.net/modpack/farmingtales</a>（BBSMC，Fabric 版）、<a class="lk-a" href="https://www.mcshuo.com/resource/69" target="_blank" rel="noopener">www.mcshuo.com/resource/69</a>（McFun）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/ft-wt" target="_blank" rel="noopener">bbsmc.net/modpack/ft-wt</a>（资源站页面）、<a class="lk-a" href="https://bbsmc.net/modpack/farmingtales" target="_blank" rel="noopener">bbsmc.net/modpack/farmingtales</a>（资源站页面）</span></div>
+    <div class="note">备注：Forge 版标题为“农场物语 - FarmingTales Forge”，作者 ZICAIOT；Fabric 版 1.20.1，页面提示不能用 HMCL 导入；McFun 需要公众号提取码</div>
+  </div>
+</div>
+<div class="card" data-type="生存" data-name="边界生存：存世" data-score="7.7" data-less="0">
+  <div class="top">
+    <div class="rank">#41</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.7</div>
+  </div>
+  <div class="name">边界生存：存世</div>
+  <div class="tags"><span class="tag type">生存</span><span class="tag">1.21.10</span></div>
+  <div class="play">原版边界扩界抗永夜</div>
+  <div class="cmt">“硬核生电味纯，休闲玩家别碰”</div>
+  <div class="bar"><i style="width:77%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/253.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/253.html</a> （MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://fndream.github.io/BorderSurvivalModpack/?lang=zh" target="_blank" rel="noopener">fndream.github.io/BorderSurvivalModpack/?lang=zh</a> （GitHub Pages官方主页）／<a class="lk-a" href="https://github.com/Fndream/BorderSurvivalModpack" target="_blank" rel="noopener">github.com/Fndream/BorderSurvivalModpack</a> （GitHub）</span></div>
+    <div class="note">备注：需Java 25，必须用专用世界存档</div>
+  </div>
+</div>
+<div class="card" data-type="机械动力" data-name="你好新蒸程" data-score="7.7" data-less="1">
+  <div class="top">
+    <div class="rank">#42</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.7<span class="star">＊</span></div>
+  </div>
+  <div class="name">你好新蒸程</div>
+  <div class="tags"><span class="tag type">机械动力</span><span class="tag">1.21.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">DIY载具旅行种田航空学</div>
+  <div class="cmt">“创意独一份，优化和未完工也独一份”</div>
+  <div class="bar"><i style="width:77%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/39291" target="_blank" rel="noopener">www.xyebbs.com/resources/39291</a>（资源站XyeBBS）；<a class="lk-a" href="https://www.bilibili.com/video/BV1Kc96BWENb/" target="_blank" rel="noopener">www.bilibili.com/video/BV1Kc96BWENb</a>（B站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://newsteaming.naidc.cn/" target="_blank" rel="noopener">newsteaming.naidc.cn</a>（官方下载页）</span></div>
+    <div class="note">备注：开发中；B站简介另附 voxy 构建/地图夸克网盘 https://pan.quark.cn/s/9cb1197b1e0d</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="神秘启旅" data-score="7.7" data-less="0">
+  <div class="top">
+    <div class="rank">#43</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.7</div>
+  </div>
+  <div class="name">神秘启旅</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">魔法主题主线支线</div>
+  <div class="cmt">“更新勤快有诚意，内容堆得太满”</div>
+  <div class="bar"><i style="width:77%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/thaumjourney" target="_blank" rel="noopener">bbsmc.net/modpack/thaumjourney</a> / MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1232.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1232.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克 <a class="lk-a" href="https://pan.quark.cn/s/7fef45163676" target="_blank" rel="noopener">pan.quark.cn/s/7fef45163676</a> / 百度 <a class="lk-a" href="https://pan.baidu.com/s/1wWkZOGtP2TKIffmkeRIGcg?pwd=5uqc" target="_blank" rel="noopener">pan.baidu.com/s/1wWkZOGtP2TKIffmkeRIGcg?pwd=5uqc</a></span></div>
+    <div class="note">备注：作者MGK，最新1.10.0</div>
+  </div>
+</div>
+<div class="card" data-type="肉鸽" data-name="吸血鬼的反击" data-score="7.7" data-less="0">
+  <div class="top">
+    <div class="rank">#44</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.7</div>
+  </div>
+  <div class="name">吸血鬼的反击</div>
+  <div class="tags"><span class="tag type">肉鸽</span><span class="tag">1.20.1</span></div>
+  <div class="play">哥特肉鸽吸血鬼/猎人十命通关</div>
+  <div class="cmt">“设计有棱角，九格背包十条命够酸爽”</div>
+  <div class="bar"><i style="width:77%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/vampires-strike-back" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/vampires-strike-back</a> 【CurseForge，已实际打开】；<a class="lk-a" href="https://www.mcshuo.com/resource/698" target="_blank" rel="noopener">www.mcshuo.com/resource/698</a> 【McFun】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/vampires-strike-back" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/vampires-strike-back</a> 【CurseForge】</span></div>
+    <div class="note">备注：作者 Nekomaster1000，1.20.1 Forge；无服务端包；汉化补丁 https://www.xyebbs.com/res-id/vampires-strike-back-cn；搬运介绍页 https://www.tanggaoyun.com/community/detail.php?id=3391</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="尘封古纪" data-score="7.6" data-less="0">
+  <div class="top">
+    <div class="rank">#45</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.6</div>
+  </div>
+  <div class="name">尘封古纪</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">187+Boss史诗战斗爽包</div>
+  <div class="cmt">“战斗管够，崩溃卡顿旧版本拖后腿”</div>
+  <div class="bar"><i style="width:76%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcshuo.com/resource/53" target="_blank" rel="noopener">www.mcshuo.com/resource/53</a>（McFun资源站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="http://www.mcxiaocheng.top/detail/modpacks/91" target="_blank" rel="noopener">www.mcxiaocheng.top/detail/modpacks/91</a>（资源站页面，迅雷/夸克网盘）</span></div>
+    <div class="note">备注：McFun下载需扫码关注公众号取提取码；XyeBBS页 https://www.xyebbs.com/resources/970</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="渎圣织罪" data-score="7.6" data-less="1">
+  <div class="top">
+    <div class="rank">#46</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.6<span class="star">＊</span></div>
+  </div>
+  <div class="name">渎圣织罪</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">肢体养成+饰品硬核冒险</div>
+  <div class="cmt">“自研肢体有胆，小众易坐牢”</div>
+  <div class="bar"><i style="width:76%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1481.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1481.html</a>（另 XyeBBS <a class="lk-a" href="https://www.xyebbs.com/resources/1482/releases?releaseLabel=0.6.9" target="_blank" rel="noopener">www.xyebbs.com/resources/1482/releases?releaseLabel=0.6.9</a>）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v">资源站页面 <a class="lk-a" href="https://www.xyebbs.com/resources/1482/releases?releaseLabel=0.6.9" target="_blank" rel="noopener">www.xyebbs.com/resources/1482/releases?releaseLabel=0.6.9</a></span></div>
+    <div class="note">备注：站外下载</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="恶咒落幕曲" data-score="7.6" data-less="0">
+  <div class="top">
+    <div class="rank">#47</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.6</div>
+  </div>
+  <div class="name">恶咒落幕曲</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">任务制国创RPG刷词条</div>
+  <div class="cmt">“保姆攻略比游戏还厚，刷子味不轻”</div>
+  <div class="bar"><i style="width:76%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">糖糕云 <a class="lk-a" href="https://www.tanggaoyun.com/community/detail.php?id=3491" target="_blank" rel="noopener">www.tanggaoyun.com/community/detail.php?id=3491</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克 <a class="lk-a" href="https://pan.quark.cn/s/214fa4399223" target="_blank" rel="noopener">pan.quark.cn/s/214fa4399223</a></span></div>
+    <div class="note">备注：落幕曲-恶咒版 v1.3.1，作者洋崽喵；续曲γ 1.2.8 作者冰洁柠檬心</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="魔女之旅" data-score="7.6" data-less="0">
+  <div class="top">
+    <div class="rank">#48</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.6</div>
+  </div>
+  <div class="name">魔女之旅</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">化身伊蕾娜魔法旅行</div>
+  <div class="cmt">“氛围建筑出色，主线偏轻像观光”</div>
+  <div class="bar"><i style="width:76%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1474.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1474.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克网盘直链 <a class="lk-a" href="https://pan.quark.cn/s/e2160cae99d2" target="_blank" rel="noopener">pan.quark.cn/s/e2160cae99d2</a>（出自 B站发布帖 BV1929aBUEfZ；另有 XyeBBS <a class="lk-a" href="https://www.xyebbs.com/resources/40354" target="_blank" rel="noopener">www.xyebbs.com/resources/40354</a>）</span></div>
+    <div class="note">备注：有夸克、百度网盘直链，百度网盘提取码为 8r8e</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="贪婪" data-score="7.6" data-less="0">
+  <div class="top">
+    <div class="rank">#49</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.6</div>
+  </div>
+  <div class="name">贪婪</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.12.2</span></div>
+  <div class="play">500+模组三线并行500任务</div>
+  <div class="cmt">“体量大到没边，1.12.2优化救不了”</div>
+  <div class="bar"><i style="width:76%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/35.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/35.html</a>（MC百科）；<a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/greedycraft" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/greedycraft</a>（CurseForge）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/greedycraft/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/greedycraft/files</a>（CurseForge）；<a class="lk-a" href="https://github.com/TCreopargh/GreedyCraft" target="_blank" rel="noopener">github.com/TCreopargh/GreedyCraft</a>（GitHub）</span></div>
+    <div class="note">备注：官网 https://greedycraft.tcreopargh.xyz/ ；网盘 https://pan.baidu.com/s/19-gKqcfi5oFwnWjzaXeJSw?pwd=45t8</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="剑痕纪元" data-score="7.5" data-less="0">
+  <div class="top">
+    <div class="rank">#50</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.5</div>
+  </div>
+  <div class="name">剑痕纪元</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">400模组多线打250Boss</div>
+  <div class="cmt">“体量够大，换来臃肿与门槛”</div>
+  <div class="bar"><i style="width:75%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/jhjy" target="_blank" rel="noopener">bbsmc.net/modpack/jhjy</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">BBSMC资源站页面 <a class="lk-a" href="https://bbsmc.net/modpack/jhjy" target="_blank" rel="noopener">bbsmc.net/modpack/jhjy</a>（另一页面：XyeBBS <a class="lk-a" href="https://www.xyebbs.com/resources/39533" target="_blank" rel="noopener">www.xyebbs.com/resources/39533</a>）</span></div>
+    <div class="note">备注：网盘需在站内点击；B站发布帖（BV1uwE96jEbd）给出 XyeBBS 的下载地址 /res-id/jhjy/downloads</div>
+  </div>
+</div>
+<div class="card" data-type="匠魂" data-name="匠造之传" data-score="7.5" data-less="0">
+  <div class="top">
+    <div class="rank">#51</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.5</div>
+  </div>
+  <div class="name">匠造之传</div>
+  <div class="tags"><span class="tag type">匠魂</span><span class="tag">1.18.2</span></div>
+  <div class="play">300+匠魂材料纯匠魂驱动</div>
+  <div class="cmt">“匠魂3体验很满，离开匠魂就平常”</div>
+  <div class="bar"><i style="width:75%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/684.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/684.html</a>（MC百科）；<a class="lk-a" href="https://www.mcshuo.com/resource/58" target="_blank" rel="noopener">www.mcshuo.com/resource/58</a>（资源站McFun）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/155" target="_blank" rel="noopener">www.xyebbs.com/resources/155</a>（资源站页面，夸克网盘）</span></div>
+    <div class="note">备注：夸克网盘需提取码</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="通天之路" data-score="7.5" data-less="0">
+  <div class="top">
+    <div class="rank">#52</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.5</div>
+  </div>
+  <div class="name">通天之路</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">装备成长打Boss</div>
+  <div class="cmt">“作者真修bug，聚晶线还在测试”</div>
+  <div class="bar"><i style="width:75%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/heavenlypath" target="_blank" rel="noopener">bbsmc.net/modpack/heavenlypath</a> / MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1487.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1487.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克 <a class="lk-a" href="https://pan.quark.cn/s/e1606ec5d048?pwd=LPCV" target="_blank" rel="noopener">pan.quark.cn/s/e1606ec5d048?pwd=LPCV</a> / 百度 <a class="lk-a" href="https://pan.baidu.com/s/1MxVZ3dfU94Sy9JPzRYr0tw?pwd=yuyu" target="_blank" rel="noopener">pan.baidu.com/s/1MxVZ3dfU94Sy9JPzRYr0tw?pwd=yuyu</a></span></div>
+    <div class="note">备注：最新1.4.3；另有「诸神黄昏」改版</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="沃尔德的宝库" data-score="7.5" data-less="0">
+  <div class="top">
+    <div class="rank">#53</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.5</div>
+  </div>
+  <div class="name">沃尔德的宝库</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.18.2</span></div>
+  <div class="play">宝库3大型扩展研究树重做</div>
+  <div class="cmt">“内容堆得厚，底子还是那套刷”</div>
+  <div class="bar"><i style="width:75%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/wolds-vaults" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/wolds-vaults</a> （CurseForge）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/wolds-vaults" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/wolds-vaults</a> （CurseForge；文件页 <a class="lk-a" href="https://legacy.curseforge.com/minecraft/modpacks/wolds-vaults/files/all" target="_blank" rel="noopener">legacy.curseforge.com/minecraft/modpacks/wolds-vaults/f…</a> ）</span></div>
+    <div class="note">备注：新手盒子页 https://www.wclbox.com/games/118/modSearchItem/131206 ；中文汉化补丁 https://www.xyebbs.com/resources/14383 （仅汉化）</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="无职转生—魔力的伤痕" data-score="7.5" data-less="0">
+  <div class="top">
+    <div class="rank">#54</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.5</div>
+  </div>
+  <div class="name">无职转生—魔力的伤痕</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">穿越者走原创剧情RPG</div>
+  <div class="cmt">“同人味十足，主线只做到转折点一”</div>
+  <div class="bar"><i style="width:75%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/mushokutensei" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/mushokutensei</a> 【CurseForge】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/mushokutensei/files/8215771" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/mushokutensei/fil…</a> 【CurseForge】</span></div>
+    <div class="note">备注：英文名 Mushoku Tensei (Jobless Reincarnation)；1.20.1 Forge；文件页版本 1.0.2</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="脆骨症：黯光" data-score="7.4" data-less="0">
+  <div class="top">
+    <div class="rank">#55</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.4</div>
+  </div>
+  <div class="name">脆骨症：黯光</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.19.2</span></div>
+  <div class="play">胸腔器官构筑流派</div>
+  <div class="cmt">“脑洞独一份，几乎无引导”</div>
+  <div class="bar"><i style="width:74%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/no-flesh-within-chest-dim" target="_blank" rel="noopener">bbsmc.net/modpack/no-flesh-within-chest-dim</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">BBSMC资源站页面 <a class="lk-a" href="https://bbsmc.net/modpack/no-flesh-within-chest-dim/version/1.0.2" target="_blank" rel="noopener">bbsmc.net/modpack/no-flesh-within-chest-dim/version/1.0.2</a></span></div>
+    <div class="note">备注：另有 McFun 页面和转载的夸克网盘</div>
+  </div>
+</div>
+<div class="card" data-type="生存" data-name="冬季救援" data-score="7.4" data-less="0">
+  <div class="top">
+    <div class="rank">#56</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.4</div>
+  </div>
+  <div class="name">冬季救援</div>
+  <div class="tags"><span class="tag type">生存</span><span class="tag">1.20.1</span></div>
+  <div class="play">极寒末日烧锅炉供暖</div>
+  <div class="cmt">“冰汽时代味拉满，前期穷又肝还是半成品”</div>
+  <div class="bar"><i style="width:74%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/the-winter-rescue" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/the-winter-rescue</a> 【CurseForge】；<a class="lk-a" href="https://github.com/TeamMoegMC/The-Winter-Rescue" target="_blank" rel="noopener">github.com/TeamMoegMC/The-Winter-Rescue</a> 【GitHub】；<a class="lk-a" href="https://bbsmc.net/modpack/the-winter-rescue" target="_blank" rel="noopener">bbsmc.net/modpack/the-winter-rescue</a> 【BBSMC】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/the-winter-rescue" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/the-winter-rescue</a> 【CurseForge】；<a class="lk-a" href="https://github.com/TeamMoegMC/The-Winter-Rescue" target="_blank" rel="noopener">github.com/TeamMoegMC/The-Winter-Rescue</a> 【GitHub】</span></div>
+    <div class="note">备注：TeamMoeg，MC百科页 https://www.mcmod.cn/modpack/126289.html，wiki：https://wiki.teammoeg.com；注意 1.16.5 版需要 Java 8</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="魔女之泉：归寂" data-score="7.4" data-less="0">
+  <div class="top">
+    <div class="rank">#57</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.4</div>
+  </div>
+  <div class="name">魔女之泉：归寂</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">铁魔法魔女主题快节奏</div>
+  <div class="cmt">“自制体系亮眼，260模组臃肿”</div>
+  <div class="bar"><i style="width:74%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1523" target="_blank" rel="noopener">www.mcmod.cn/modpack/1523</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://pan.quark.cn/s/35d7611061f4" target="_blank" rel="noopener">pan.quark.cn/s/35d7611061f4</a>（夸克网盘直链）</span></div>
+    <div class="note">备注：转载页 https://pixelbbs.cn/thread-2599-1-1.html ；百科页未直接挂载下载</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="天煞孤星" data-score="7.4" data-less="0">
+  <div class="top">
+    <div class="rank">#58</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.4</div>
+  </div>
+  <div class="name">天煞孤星</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">类魂Boss战+铁魔法</div>
+  <div class="cmt">“魂味有了，数值天天改像测试服”</div>
+  <div class="bar"><i style="width:74%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/dengshen" target="_blank" rel="noopener">bbsmc.net/modpack/dengshen</a> / MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1365.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1365.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克 <a class="lk-a" href="https://pan.quark.cn/s/a324e92f233f?pwd=eNjp" target="_blank" rel="noopener">pan.quark.cn/s/a324e92f233f?pwd=eNjp</a></span></div>
+    <div class="note">备注：全名「天煞孤星：魔女的末路」，最新0.024-end</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="ATM10" data-score="7.4" data-less="0">
+  <div class="top">
+    <div class="rank">#59</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.4</div>
+  </div>
+  <div class="name">ATM10</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.21.1</span></div>
+  <div class="play">近500模组大杂烩FTB任务</div>
+  <div class="cmt">“量大管饱锅底，记不住自己特色”</div>
+  <div class="bar"><i style="width:74%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-10" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/all-the-mods-10</a>（CurseForge）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/all-the-mods-10/f…</a>（CurseForge）</span></div>
+    <div class="note">备注：1.21.1 NeoForge</div>
+  </div>
+</div>
+<div class="card" data-type="生存" data-name="核末日之后" data-score="7.3" data-less="0">
+  <div class="top">
+    <div class="rank">#60</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.3</div>
+  </div>
+  <div class="name">核末日之后</div>
+  <div class="tags"><span class="tag type">生存</span><span class="tag">1.20.1</span></div>
+  <div class="play">辐射废土生存帮派任务</div>
+  <div class="cmt">“氛围硬核够味，模组少只有英文”</div>
+  <div class="bar"><i style="width:73%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/after-the-nukes" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/after-the-nukes</a> （CurseForge）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/after-the-nukes" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/after-the-nukes</a> （CurseForge，本体）</span></div>
+    <div class="note">备注：作者MrFazCraft；B站精翻汉化搬运 https://www.bilibili.com/video/BV1339uBLEWh ，汉化夸克 https://pan.quark.cn/s/32663828476d (客户端)、https://pan.quark.cn/s/f7ed39867f5d (服务端)；ohmyMC汉化补丁 https://ohmymc.com/languages/after-the-nukes</div>
+  </div>
+</div>
+<div class="card" data-type="生存" data-name="僵尸狂热" data-score="7.3" data-less="1">
+  <div class="top">
+    <div class="rank">#61</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.3<span class="star">＊</span></div>
+  </div>
+  <div class="name">僵尸狂热</div>
+  <div class="tags"><span class="tag type">生存</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">听声闻血现代枪械丧尸生存</div>
+  <div class="cmt">“感知AI够吓人，硬核到第一晚就寄”</div>
+  <div class="bar"><i style="width:73%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/zombiemania" target="_blank" rel="noopener">bbsmc.net/modpack/zombiemania</a> 【BBSMC】；<a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/zombiemania" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/zombiemania</a> 【CurseForge】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/zombiemania" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/zombiemania</a> 【CurseForge】</span></div>
+    <div class="note">备注：作者 ModUnion，1.20.1 Forge；BBSMC 有汉化追踪（https://bbsmc.net/language/zombiemania-cn）；网盘搬运页 https://www.mcxiaocheng.top/detail/modpacks/423</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="猪咪大冒险" data-score="7.3" data-less="0">
+  <div class="top">
+    <div class="rank">#62</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.3</div>
+  </div>
+  <div class="name">猪咪大冒险</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">猪勇者魔改打Boss</div>
+  <div class="cmt">“魔改认真内容足，猪咪梗撑不久”</div>
+  <div class="bar"><i style="width:73%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1493.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1493.html</a> / 糖糕云 <a class="lk-a" href="https://www.tanggaoyun.com/community/detail.php?id=3351" target="_blank" rel="noopener">www.tanggaoyun.com/community/detail.php?id=3351</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克 <a class="lk-a" href="https://pan.quark.cn/s/aaa35d3df897?pwd=ucZD" target="_blank" rel="noopener">pan.quark.cn/s/aaa35d3df897?pwd=ucZD</a> （客户端3.2.7）/ <a class="lk-a" href="https://pan.quark.cn/s/3efd20690c6d?pwd=eX2w" target="_blank" rel="noopener">pan.quark.cn/s/3efd20690c6d?pwd=eX2w</a> （服务端3.2.7fix）</span></div>
+    <div class="note">备注：基于龙之冒险新征程魔改</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="诡厄：使徒" data-score="7.2" data-less="0">
+  <div class="top">
+    <div class="rank">#63</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.2</div>
+  </div>
+  <div class="name">诡厄：使徒</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">诡厄巫法晋升使徒</div>
+  <div class="cmt">“轻量聚焦，福利过猛后期一步登天”</div>
+  <div class="bar"><i style="width:72%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/grae" target="_blank" rel="noopener">bbsmc.net/modpack/grae</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">BBSMC资源站页面 <a class="lk-a" href="https://bbsmc.net/modpack/grae" target="_blank" rel="noopener">bbsmc.net/modpack/grae</a></span></div>
+    <div class="note">备注：海外与其他平台未查到独立官网</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="龙珠Super" data-score="7.2" data-less="0">
+  <div class="top">
+    <div class="rank">#64</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.2</div>
+  </div>
+  <div class="name">龙珠Super</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.7.10</span></div>
+  <div class="play">龙珠主线剧情百条任务</div>
+  <div class="cmt">“粉丝向好胚子，数值拍脑袋”</div>
+  <div class="bar"><i style="width:72%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/878.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/878.html</a> （MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/895/releases" target="_blank" rel="noopener">www.xyebbs.com/resources/895/releases</a> （资源站页面，站外下载）</span></div>
+    <div class="note">备注：夸克网盘 https://www.tanggaoyun.com/community/detail.php?id=3888 ；作者 凯西；禁止搬运/商业服</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="弥散往生" data-score="7.2" data-less="0">
+  <div class="top">
+    <div class="rank">#65</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.2</div>
+  </div>
+  <div class="name">弥散往生</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.21.1</span></div>
+  <div class="play">汇流来世入门冒险</div>
+  <div class="cmt">“指引贴心适合新手，基本模组附庸”</div>
+  <div class="bar"><i style="width:72%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1211" target="_blank" rel="noopener">www.mcmod.cn/modpack/1211</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.mcpack.net/modpacks/diffusion-soulfare-updates" target="_blank" rel="noopener">www.mcpack.net/modpacks/diffusion-soulfare-updates</a>（资源站页面，含百度网盘 All-in-One）</span></div>
+    <div class="note">备注：XyeBBS页 https://www.xyebbs.com/resources/1376</div>
+  </div>
+</div>
+<div class="card" data-type="经营" data-name="模拟大都市" data-score="7.2" data-less="0">
+  <div class="top">
+    <div class="rank">#66</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.2</div>
+  </div>
+  <div class="name">模拟大都市</div>
+  <div class="tags"><span class="tag type">经营</span><span class="tag">1.20.1/1.21.1</span></div>
+  <div class="play">招NPC盖楼铺路搞交通</div>
+  <div class="cmt">“城建瘾狂喜，网盘下载和残留bug扣分”</div>
+  <div class="bar"><i style="width:72%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/res-id/NSKT" target="_blank" rel="noopener">www.xyebbs.com/res-id/NSKT</a> 【XyeBBS】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/1503" target="_blank" rel="noopener">www.xyebbs.com/resources/1503</a> 【XyeBBS版本页，站外下载】</span></div>
+    <div class="note">备注：作者梨小达qwq/NSUK；全名 新：模拟大都市 (NEW：simukraft：embark)；1.20.1/1.21.1，下载内容实际跳转到网盘</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="探索自然" data-score="7.2" data-less="0">
+  <div class="top">
+    <div class="rank">#67</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.2</div>
+  </div>
+  <div class="name">探索自然</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.19.2/1.20.1</span></div>
+  <div class="play">动物收集+种田探索</div>
+  <div class="cmt">“内容杂糅，胜在氛围舒服”</div>
+  <div class="bar"><i style="width:72%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/tansuoziran2" target="_blank" rel="noopener">bbsmc.net/modpack/tansuoziran2</a>（BBSMC，探索自然2）、<a class="lk-a" href="https://bbsmc.net/modpack/tansuoziran1" target="_blank" rel="noopener">bbsmc.net/modpack/tansuoziran1</a>（BBSMC，探索自然1）、<a class="lk-a" href="https://www.mcpack.net/modpacks/tansuoziran1" target="_blank" rel="noopener">www.mcpack.net/modpacks/tansuoziran1</a>（MCPACK）、<a class="lk-a" href="https://www.mcshuo.com/resource/48" target="_blank" rel="noopener">www.mcshuo.com/resource/48</a>（McFun）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/tansuoziran2" target="_blank" rel="noopener">bbsmc.net/modpack/tansuoziran2</a>（资源站页面）、<a class="lk-a" href="https://bbsmc.net/modpack/tansuoziran1" target="_blank" rel="noopener">bbsmc.net/modpack/tansuoziran1</a>（资源站页面）</span></div>
+    <div class="note">备注：作者吴也mc；探索自然1 支持 1.19.2，探索自然2 支持 1.20.1</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="咒蚀深痕（涟漪之篇DLC）" data-score="7.2" data-less="1">
+  <div class="top">
+    <div class="rank">#68</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.2<span class="star">＊</span></div>
+  </div>
+  <div class="name">咒蚀深痕（涟漪之篇DLC）</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1?</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">涟漪之篇的诅咒侵蚀DLC</div>
+  <div class="cmt">“原作底子不差，资料稀得像秘境”</div>
+  <div class="bar"><i style="width:72%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">B站发布 <a class="lk-a" href="https://www.bilibili.com/video/BV1sj7Q6NE6A" target="_blank" rel="noopener">www.bilibili.com/video/BV1sj7Q6NE6A</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">无公开直链，需加QQ群 713514721（作者评论区）</span></div>
+    <div class="note">备注：作者度寻轩；母包涟漪之篇 https://bbsmc.net/modpack/as-written-by-whom</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="ATM9" data-score="7.2" data-less="0">
+  <div class="top">
+    <div class="rank">#69</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.2</div>
+  </div>
+  <div class="name">ATM9</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.20.1</span></div>
+  <div class="play">经典全家桶沙盒</div>
+  <div class="cmt">“稳定省心的老牌大杂烩”</div>
+  <div class="bar"><i style="width:72%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-9" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/all-the-mods-9</a>（CurseForge）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-9/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/all-the-mods-9/files</a>（CurseForge）</span></div>
+    <div class="note">备注：1.20.1 Forge</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="拔刀之旅" data-score="7.1" data-less="0">
+  <div class="top">
+    <div class="rank">#70</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.1</div>
+  </div>
+  <div class="name">拔刀之旅</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">拔刀剑八章主线</div>
+  <div class="cmt">“160把刀任务完整，本质刷刀循环”</div>
+  <div class="bar"><i style="width:71%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1314.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1314.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">BBSMC资源站页面 <a class="lk-a" href="https://bbsmc.net/modpack/battounotabi" target="_blank" rel="noopener">bbsmc.net/modpack/battounotabi</a>（另有 XyeBBS <a class="lk-a" href="https://www.xyebbs.com/resources/1501" target="_blank" rel="noopener">www.xyebbs.com/resources/1501</a>）</span></div>
+    <div class="note">备注：另有 QQ 群 985221711 等交流群</div>
+  </div>
+</div>
+<div class="card" data-type="匠魂" data-name="匠战妖域" data-score="7.1" data-less="0">
+  <div class="top">
+    <div class="rank">#71</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.1</div>
+  </div>
+  <div class="name">匠战妖域</div>
+  <div class="tags"><span class="tag type">匠魂</span><span class="tag">1.20.1</span></div>
+  <div class="play">匠魂3+拔刀剑+泰坦打Boss</div>
+  <div class="cmt">“战斗料很足，刷材料有股老味道”</div>
+  <div class="bar"><i style="width:71%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1189.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1189.html</a>（MC百科）；<a class="lk-a" href="https://www.mcshuo.com/resource/100" target="_blank" rel="noopener">www.mcshuo.com/resource/100</a>（资源站McFun）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.tanggaoyun.com/community/detail.php?id=4322" target="_blank" rel="noopener">www.tanggaoyun.com/community/detail.php?id=4322</a>（资源站页面，夸克网盘）；<a class="lk-a" href="https://www.pixelbbs.cn/thread-1898-1-1.html" target="_blank" rel="noopener">www.pixelbbs.cn/thread-1898-1-1.html</a>（资源站页面，夸克网盘）</span></div>
+    <div class="note">备注：因核心模组限制永远无服务端</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="沉浸战斗" data-score="7" data-less="0">
+  <div class="top">
+    <div class="rank">#72</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.0</div>
+  </div>
+  <div class="name">沉浸战斗</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">纯史诗战斗无科技魔法</div>
+  <div class="cmt">“战斗够爽，前版本常崩现版趋稳”</div>
+  <div class="bar"><i style="width:70%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/40522" target="_blank" rel="noopener">www.xyebbs.com/resources/40522</a>（XyeBBS资源站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/immersive-fight/versions" target="_blank" rel="noopener">bbsmc.net/modpack/immersive-fight/versions</a>（BBSMC页面）</span></div>
+    <div class="note">备注：服务端夸克直链（4.2.3）https://pan.quark.cn/s/d6e926964049?pwd=k5R2 ；McFun页 https://www.mcshuo.com/resource/19</div>
+  </div>
+</div>
+<div class="card" data-type="生存" data-name="荒芜行星" data-score="7" data-less="0">
+  <div class="top">
+    <div class="rank">#73</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.0</div>
+  </div>
+  <div class="name">荒芜行星</div>
+  <div class="tags"><span class="tag type">生存</span><span class="tag">1.20.1</span></div>
+  <div class="play">异星坠毁限水限热攀科技</div>
+  <div class="cmt">“硬核劝退，最终章至今还在画饼”</div>
+  <div class="bar"><i style="width:70%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.snm0516.aisee.tv/zh-Hans/video/BV1xp7G6oENX/" target="_blank" rel="noopener">www.snm0516.aisee.tv/zh-Hans/video/BV1xp7G6oENX</a> 【B站镜像，BV1xp7G6oENX】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/desolate-planet" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/desolate-planet</a> 【CurseForge】</span></div>
+    <div class="note">备注：作者 pawjwp，1.20.1 Forge；汉化资源（客户端、服务端网盘）https://pan.quark.cn/s/71aa4511a841、https://pan.quark.cn/s/951ca1bc7fe5；汉化补丁 https://www.xyebbs.com/res-id/desolate-planet-1-20-1-cn</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="涟漪之篇" data-score="7" data-less="0">
+  <div class="top">
+    <div class="rank">#74</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.0</div>
+  </div>
+  <div class="name">涟漪之篇</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">六职业20星Boss挑战</div>
+  <div class="cmt">“设计顺滑，太容易打完凋零平推”</div>
+  <div class="bar"><i style="width:70%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1431.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1431.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克网盘直链 <a class="lk-a" href="https://pan.quark.cn/s/ac27fca4f6d2" target="_blank" rel="noopener">pan.quark.cn/s/ac27fca4f6d2</a>（客户端，出自 minekuai 更新帖；另有 XyeBBS <a class="lk-a" href="https://www.xyebbs.com/resources/40043" target="_blank" rel="noopener">www.xyebbs.com/resources/40043</a>）</span></div>
+    <div class="note">备注：服务端另有夸克链接 https://pan.quark.cn/s/95d457f9f5aa</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="世界的法则" data-score="7" data-less="1">
+  <div class="top">
+    <div class="rank">#75</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.0<span class="star">＊</span></div>
+  </div>
+  <div class="name">世界的法则</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.19.2</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">冰雪维度+体温技能树</div>
+  <div class="cmt">“机制阴间有记忆点，后期割草”</div>
+  <div class="bar"><i style="width:70%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">B站资源帖 <a class="lk-a" href="https://m.bilibili.com/opus/866338506133209088" target="_blank" rel="noopener">m.bilibili.com/opus/866338506133209088</a>（另咕噜论坛 <a class="lk-a" href="https://gulubbs.com/index.php/?thread-92.htm" target="_blank" rel="noopener">gulubbs.com/index.php/?thread-92.htm</a>）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克网盘 <a class="lk-a" href="https://pan.quark.cn/s/567451b7f7f1" target="_blank" rel="noopener">pan.quark.cn/s/567451b7f7f1</a>（提取码 ueNL）</span></div>
+    <div class="note">备注：需网盘；官方QQ群多</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="蔚蓝档案：世界" data-score="7" data-less="0">
+  <div class="top">
+    <div class="rank">#76</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.0</div>
+  </div>
+  <div class="name">蔚蓝档案：世界</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">扮演BA学生打Boss刷专武</div>
+  <div class="cmt">“粉丝滤镜加成，剧情薄靠联机撑”</div>
+  <div class="bar"><i style="width:70%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://github.com/chisaato/BACraft" target="_blank" rel="noopener">github.com/chisaato/BACraft</a> （GitHub）／<a class="lk-a" href="https://www.xyebbs.com/resources/876" target="_blank" rel="noopener">www.xyebbs.com/resources/876</a> （资源站XyeBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://github.com/chisaato/BACraft/releases" target="_blank" rel="noopener">github.com/chisaato/BACraft/releases</a> （GitHub）</span></div>
+    <div class="note">备注：QQ群797300664；网盘在官网/群内</div>
+  </div>
+</div>
+<div class="card" data-type="匠魂" data-name="无穷匠艺" data-score="7" data-less="0">
+  <div class="top">
+    <div class="rank">#77</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.0</div>
+  </div>
+  <div class="name">无穷匠艺</div>
+  <div class="tags"><span class="tag type">匠魂</span><span class="tag">1.20.1</span></div>
+  <div class="play">休闲匠魂科技阶段解锁</div>
+  <div class="cmt">“内容厚，复古流程和首次卡顿劝退”</div>
+  <div class="bar"><i style="width:70%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1257.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1257.html</a>（MC百科）；<a class="lk-a" href="https://www.mcpack.net/modpacks/tinkers-endless" target="_blank" rel="noopener">www.mcpack.net/modpacks/tinkers-endless</a>（资源站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1257.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1257.html</a>（百科页，需转网盘）</span></div>
+    <div class="note">备注：作者多次上传失败，走网盘/群；A卡可能无法游玩</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="自然之旅" data-score="7" data-less="0">
+  <div class="top">
+    <div class="rank">#78</div>
+    <div class="score" style="color:#79c0ff;border-color:#79c0ff">7.0</div>
+  </div>
+  <div class="name">自然之旅</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.16.5</span></div>
+  <div class="play">驯养动物+轻RPG</div>
+  <div class="cmt">“动物可爱，版本老终局少”</div>
+  <div class="bar"><i style="width:70%;background:#79c0ff"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/ziranzhilv3" target="_blank" rel="noopener">bbsmc.net/modpack/ziranzhilv3</a>（BBSMC，自然之旅3）、<a class="lk-a" href="https://bbsmc.net/modpack/ziranzhilv1" target="_blank" rel="noopener">bbsmc.net/modpack/ziranzhilv1</a>（BBSMC，自然之旅1）、<a class="lk-a" href="https://www.mcpack.net/modpacks/ziranzhilv1" target="_blank" rel="noopener">www.mcpack.net/modpacks/ziranzhilv1</a>（MCPACK）、<a class="lk-a" href="https://www.mcshuo.com/resource/80" target="_blank" rel="noopener">www.mcshuo.com/resource/80</a>（McFun）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/ziranzhilv3" target="_blank" rel="noopener">bbsmc.net/modpack/ziranzhilv3</a>（资源站页面）、<a class="lk-a" href="https://bbsmc.net/modpack/ziranzhilv1" target="_blank" rel="noopener">bbsmc.net/modpack/ziranzhilv1</a>（资源站页面）</span></div>
+    <div class="note">备注：作者吴也mc；自然之旅1 支持 1.16.5，自然之旅3 支持 1.20.1；McFun 页面是自然之旅 1.16.5 版</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="化龙" data-score="6.9" data-less="0">
+  <div class="top">
+    <div class="rank">#79</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.9</div>
+  </div>
+  <div class="name">化龙</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.21.1</span></div>
+  <div class="play">八龙化形国风RPG</div>
+  <div class="cmt">“优化汉化一流，玩法中正略肝”</div>
+  <div class="bar"><i style="width:69%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1170" target="_blank" rel="noopener">www.mcmod.cn/modpack/1170</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://pan.quark.cn/s/5a7dd7f92f68" target="_blank" rel="noopener">pan.quark.cn/s/5a7dd7f92f68</a>（夸克网盘直链，见B站预告搬运）</span></div>
+    <div class="note">备注：最新版见 XyeBBS https://www.xyebbs.com/resources/885</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="龙之冒险：新征程" data-score="6.9" data-less="0">
+  <div class="top">
+    <div class="rank">#80</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.9</div>
+  </div>
+  <div class="name">龙之冒险：新征程</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">Tetra+诡厄巫法冒险</div>
+  <div class="cmt">“新手友好，后期饰品成型即无敌”</div>
+  <div class="bar"><i style="width:69%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">BBSMC <a class="lk-a" href="https://bbsmc.net/modpack/lzmx" target="_blank" rel="noopener">bbsmc.net/modpack/lzmx</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">BBSMC资源站页面 <a class="lk-a" href="https://bbsmc.net/modpack/lzmx" target="_blank" rel="noopener">bbsmc.net/modpack/lzmx</a>（另有夸克网盘 <a class="lk-a" href="https://pan.quark.cn/s/138928f263a7" target="_blank" rel="noopener">pan.quark.cn/s/138928f263a7</a>，百度网盘提取码 i8ih）</span></div>
+    <div class="note">备注：作者网盘与 BBSMC 均有</div>
+  </div>
+</div>
+<div class="card" data-type="合作" data-name="Minecraftor Not" data-score="6.9" data-less="0">
+  <div class="top">
+    <div class="rank">#81</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.9</div>
+  </div>
+  <div class="name">Minecraftor Not</div>
+  <div class="tags"><span class="tag type">合作</span><span class="tag">1.20.1</span></div>
+  <div class="play">复刻严阵以待多人CQB特警</div>
+  <div class="cmt">“战术味够正，凑不齐队友就吃灰”</div>
+  <div class="bar"><i style="width:69%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.bilibili.com/zh-Hans/video/BV1PKmdzYEE8/" target="_blank" rel="noopener">www.bilibili.com/zh-Hans/video/BV1PKmdzYEE8</a> 【B站】；<a class="lk-a" href="https://www.xyebbs.com/resources/15059" target="_blank" rel="noopener">www.xyebbs.com/resources/15059</a> 【XyeBBS资源站】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/minecraft-or-not" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/minecraft-or-not</a> 【CurseForge】；<a class="lk-a" href="https://www.xyebbs.com/resources/15059" target="_blank" rel="noopener">www.xyebbs.com/resources/15059</a> 【资源站页面】</span></div>
+    <div class="note">备注：枪械 PVE 整合包，风格参考《Ready or Not》</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="方块闲境" data-score="6.8" data-less="0">
+  <div class="top">
+    <div class="rank">#82</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.8</div>
+  </div>
+  <div class="name">方块闲境</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.20.1</span></div>
+  <div class="play">无强制任务养老经营</div>
+  <div class="cmt">“玩法有趣，随意删模组毁存档”</div>
+  <div class="bar"><i style="width:68%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/fkxj" target="_blank" rel="noopener">bbsmc.net/modpack/fkxj</a>（BBSMC）、<a class="lk-a" href="https://www.xyebbs.com/resources/40982/releases?releaseLabel=v1.0.0" target="_blank" rel="noopener">www.xyebbs.com/resources/40982/releases?releaseLabel=v1…</a>（XYEBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/fkxj" target="_blank" rel="noopener">bbsmc.net/modpack/fkxj</a>（资源站页面）、<a class="lk-a" href="https://www.xyebbs.com/res-id/FKXJ" target="_blank" rel="noopener">www.xyebbs.com/res-id/FKXJ</a>（XYEBBS）</span></div>
+    <div class="note">备注：支持 1.20–1.20.1，使用 Forge 加载器；QQ 四群 765330918；B站发布视频 BV16c3u6XEji；独立汉化材质包需要在视频简介里自取</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="奇迹非凡" data-score="6.8" data-less="1">
+  <div class="top">
+    <div class="rank">#83</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.8<span class="star">＊</span></div>
+  </div>
+  <div class="name">奇迹非凡</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">?</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">541模组八条神之途径</div>
+  <div class="cmt">“五百模组唬人，实为堆量同质”</div>
+  <div class="bar"><i style="width:68%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">资源站 <a class="lk-a" href="https://tayu.mcxiangrikui.cn/1340.html" target="_blank" rel="noopener">tayu.mcxiangrikui.cn/1340.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">无（仅见资源站页面，未见直链）</span></div>
+    <div class="note">备注：全称“地球5「奇迹非凡」”</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="血族崛起" data-score="6.8" data-less="1">
+  <div class="top">
+    <div class="rank">#84</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.8<span class="star">＊</span></div>
+  </div>
+  <div class="name">血族崛起</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">?</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">血族题材Boss连轴挑战</div>
+  <div class="cmt">“资料太少，冒险老套路先观望”</div>
+  <div class="bar"><i style="width:68%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.bilibili.com/video/BV16i4y167k4/" target="_blank" rel="noopener">www.bilibili.com/video/BV16i4y167k4</a> （B站，9集实况系列）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v">—</span></div>
+    <div class="note">备注：未找到官方介绍/下载页，仅见B站实况；另一B站页侧栏有「我的世界：血族崛起整合包介绍试玩」标题但未拿到链接，下载可能需QQ群</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="愚者" data-score="6.8" data-less="0">
+  <div class="top">
+    <div class="rank">#85</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.8</div>
+  </div>
+  <div class="name">愚者</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">变身生物偷技能</div>
+  <div class="cmt">“变身偷技能惊艳，广度盖过深度”</div>
+  <div class="bar"><i style="width:68%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1096.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1096.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">BBSMC资源站页面 <a class="lk-a" href="https://bbsmc.net/modpack/the-fool" target="_blank" rel="noopener">bbsmc.net/modpack/the-fool</a>（另有夸克网盘直链 <a class="lk-a" href="https://pan.quark.cn/s/72c8232220a6" target="_blank" rel="noopener">pan.quark.cn/s/72c8232220a6</a>）</span></div>
+    <div class="note">备注：官方 QQ 群 745907569 等，群内答案为“愚者”</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="元素觉醒" data-score="6.8" data-less="0">
+  <div class="top">
+    <div class="rank">#86</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.8</div>
+  </div>
+  <div class="name">元素觉醒</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">五职业多分支RPG</div>
+  <div class="cmt">“反馈爽快精致，平衡偏心法师”</div>
+  <div class="bar"><i style="width:68%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1145" target="_blank" rel="noopener">www.mcmod.cn/modpack/1145</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/res-id/ELA" target="_blank" rel="noopener">www.xyebbs.com/res-id/ELA</a>（官方资源页，客户端/服务端）</span></div>
+    <div class="note">备注：官网 https://sh1ntaro.cn ；QQ频道 https://pd.qq.com/s/a247pcxic ；XyeBBS页 https://www.xyebbs.com/resources/41944</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="转世之旅" data-score="6.7" data-less="0">
+  <div class="top">
+    <div class="rank">#87</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.7</div>
+  </div>
+  <div class="name">转世之旅</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.19.2</span></div>
+  <div class="play">转世史莱姆种族技能</div>
+  <div class="cmt">“还原和UI用心，数值易失衡”</div>
+  <div class="bar"><i style="width:67%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1004.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1004.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">CurseForge <a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/journey-of-reincarnation" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/journey-of-reinca…</a>（另有官网 <a class="lk-a" href="https://ablazeaqzl.cn、夸克" target="_blank" rel="noopener">ablazeaqzl.cn、夸克</a> <a class="lk-a" href="https://pan.quark.cn/s/5dbbb54a7c46" target="_blank" rel="noopener">pan.quark.cn/s/5dbbb54a7c46</a>）</span></div>
+    <div class="note">备注：官方 wiki 在 docs.qq.com，百度网盘提取码 gi1w 和 wb3w 均由作者提供</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="都市物语" data-score="6.6" data-less="0">
+  <div class="top">
+    <div class="rank">#88</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.6</div>
+  </div>
+  <div class="name">都市物语</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.21.1</span></div>
+  <div class="play">养老种田建造+枪械商店</div>
+  <div class="cmt">“全能却样样浅，商店一开变创造”</div>
+  <div class="bar"><i style="width:66%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.tanggaoyun.com/community/detail.php?id=3408" target="_blank" rel="noopener">www.tanggaoyun.com/community/detail.php?id=3408</a> （资源站糖糕社区）／<a class="lk-a" href="https://mcpack.net/modpacks/urbantales-updates" target="_blank" rel="noopener">mcpack.net/modpacks/urbantales-updates</a> （资源站mcpack）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.tanggaoyun.com/community/detail.php?id=3408" target="_blank" rel="noopener">www.tanggaoyun.com/community/detail.php?id=3408</a> （资源站页面，百度网盘）</span></div>
+    <div class="note">备注：官方QQ群1107032433；B站 https://www.bilibili.com/video/BV1z7b462EWK ；星墨页 xingmoo.cn/index.php/2026/09/15/《都市物语》养老冒险整合包/</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="弧光计划" data-score="6.6" data-less="0">
+  <div class="top">
+    <div class="rank">#89</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.6</div>
+  </div>
+  <div class="name">弧光计划</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.20.1</span></div>
+  <div class="play">200+模组空岛魔改科技树</div>
+  <div class="cmt">“为了难而难，还卡AE很成问题”</div>
+  <div class="bar"><i style="width:66%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/project-arc-light-the-hanging-pavilion" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/project-arc-light…</a>（CurseForge）；<a class="lk-a" href="https://www.mcmod.cn/modpack/1384.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1384.html</a>（MC百科）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/project-arc-light-the-hanging-pavilion/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/project-arc-light…</a>（CurseForge）</span></div>
+    <div class="note">备注：全名《弧光计划：空中楼阁》</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="命途行者" data-score="6.5" data-less="0">
+  <div class="top">
+    <div class="rank">#90</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.5</div>
+  </div>
+  <div class="name">命途行者</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.21.1</span></div>
+  <div class="play">崩铁命途九职业RPG</div>
+  <div class="cmt">“设定新颖，单人开发bug多未做完”</div>
+  <div class="bar"><i style="width:65%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/1431" target="_blank" rel="noopener">www.xyebbs.com/resources/1431</a>（XyeBBS资源站）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/resources/1431" target="_blank" rel="noopener">www.xyebbs.com/resources/1431</a>（资源站页面，站内/站外下载）</span></div>
+    <div class="note">备注：无MC百科条目</div>
+  </div>
+</div>
+<div class="card" data-type="休闲" data-name="云游四海" data-score="6.5" data-less="0">
+  <div class="top">
+    <div class="rank">#91</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.5</div>
+  </div>
+  <div class="name">云游四海</div>
+  <div class="tags"><span class="tag type">休闲</span><span class="tag">1.21.1</span></div>
+  <div class="play">超远视距原版探索养老</div>
+  <div class="cmt">“视野惊艳，没任务没目标”</div>
+  <div class="bar"><i style="width:65%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/wayfaring" target="_blank" rel="noopener">bbsmc.net/modpack/wayfaring</a>（BBSMC）、<a class="lk-a" href="https://www.xyebbs.com/resources/1479" target="_blank" rel="noopener">www.xyebbs.com/resources/1479</a>（XYEBBS）、<a class="lk-a" href="https://crapark.com/3174.html" target="_blank" rel="noopener">crapark.com/3174.html</a>（方块工坊）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://bbsmc.net/modpack/wayfaring/versions" target="_blank" rel="noopener">bbsmc.net/modpack/wayfaring/versions</a>（资源站页面）、<a class="lk-a" href="https://pan.quark.cn/s/a8769c6a99eb?pwd=kBQn" target="_blank" rel="noopener">pan.quark.cn/s/a8769c6a99eb?pwd=kBQn</a>（夸克网盘）、<a class="lk-a" href="https://pan.baidu.com/s/14AnTmJiWMSLxl9ViQqs6xw?pwd=cams" target="_blank" rel="noopener">pan.baidu.com/s/14AnTmJiWMSLxl9ViQqs6xw?pwd=cams</a>（度盘）</span></div>
+    <div class="note">备注：支持 1.21.1，使用 Fabric 加载器；这是作者 B站（BV1eCEq6VEY9）提供的传送门；B站为镜像站</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="恶魔的法则" data-score="6.4" data-less="0">
+  <div class="top">
+    <div class="rank">#92</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.4</div>
+  </div>
+  <div class="name">恶魔的法则</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">暗黑恶魔契约献祭</div>
+  <div class="cmt">“氛围拉满，过渡版bug比恶魔缠人”</div>
+  <div class="bar"><i style="width:64%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">B站图文 <a class="lk-a" href="https://www.bilibili.com/opus/976312973411745824" target="_blank" rel="noopener">www.bilibili.com/opus/976312973411745824</a> / 资源站 <a class="lk-a" href="https://tayu.mcxiangrikui.cn/379.html" target="_blank" rel="noopener">tayu.mcxiangrikui.cn/379.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">夸克 <a class="lk-a" href="https://pan.quark.cn/s/dfd54a31825c" target="_blank" rel="noopener">pan.quark.cn/s/dfd54a31825c</a> 、 <a class="lk-a" href="https://pan.quark.cn/s/7cebfda671bc" target="_blank" rel="noopener">pan.quark.cn/s/7cebfda671bc</a> （官方下载）| 官方QQ频道 <a class="lk-a" href="https://pd.qq.com/s/amt7g3mv1" target="_blank" rel="noopener">pd.qq.com/s/amt7g3mv1</a> ；v4.0.4另有频道 <a class="lk-a" href="https://pd.qq.com/s/12v63vu6y" target="_blank" rel="noopener">pd.qq.com/s/12v63vu6y</a></span></div>
+    
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="基因进化：英雄" data-score="6.4" data-less="1">
+  <div class="top">
+    <div class="rank">#93</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.4<span class="star">＊</span></div>
+  </div>
+  <div class="name">基因进化：英雄</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">杀怪攒精华觉醒超能力</div>
+  <div class="cmt">“创意讨喜体量小，QQ群发包太劝退”</div>
+  <div class="bar"><i style="width:64%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.bilibili.com/video/BV18STy6AE1t/" target="_blank" rel="noopener">www.bilibili.com/video/BV18STy6AE1t</a> 【B站，UP主水沅呀/1.9 更新视频】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://pan.quark.cn/s/9bfecd2941de" target="_blank" rel="noopener">pan.quark.cn/s/9bfecd2941de</a> 【夸克网盘】</span></div>
+    <div class="note">备注：原发布渠道为 QQ 群 1002881035；tanggaoyun.com/community/detail.php?id=3278 与 id=4911 为搬运介绍页，非官方</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="异界战斗幻想" data-score="6.4" data-less="0">
+  <div class="top">
+    <div class="rank">#94</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.4</div>
+  </div>
+  <div class="name">异界战斗幻想</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">枪械魔法双修推主线</div>
+  <div class="cmt">“主线反复重做，缺配方半英半中”</div>
+  <div class="bar"><i style="width:64%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/res-id/XYAT/" target="_blank" rel="noopener">www.xyebbs.com/res-id/XYAT</a> （资源站XyeBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.xyebbs.com/res-id/XYAT/releases" target="_blank" rel="noopener">www.xyebbs.com/res-id/XYAT/releases</a> （资源站页面，站外下载）</span></div>
+    <div class="note">备注：夸克网盘 https://www.tanggaoyun.com/community/detail.php?id=3473 ；早期下载为有道云笔记 https://note.youdao.com/s/INeCocIl</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="远梦之棺" data-score="6.3" data-less="1">
+  <div class="top">
+    <div class="rank">#95</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.3<span class="star">＊</span></div>
+  </div>
+  <div class="name">远梦之棺</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">史诗战斗类魂救世</div>
+  <div class="cmt">“氛围够，流程短靠Boss卡时长”</div>
+  <div class="bar"><i style="width:63%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">MC百科 <a class="lk-a" href="https://www.mcmod.cn/modpack/1233.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1233.html</a></span></div>
+    <div class="row"><span class="k">下载</span><span class="v">CurseForge <a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/nightfallcraft-the-casket-of-reveries" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/nightfallcraft-th…</a></span></div>
+    <div class="note">备注：XyeBBS帖 https://www.xyebbs.com/res-id/the-casket-of-reveries/posts</div>
+  </div>
+</div>
+<div class="card" data-type="混合" data-name="恶咒香草纪元（BS纪元）" data-score="6.1" data-less="1">
+  <div class="top">
+    <div class="rank">#96</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">6.1<span class="star">＊</span></div>
+  </div>
+  <div class="name">恶咒香草纪元（BS纪元）</div>
+  <div class="tags"><span class="tag type">混合</span><span class="tag">1.20.1?</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">香草纪元+恶意DLC</div>
+  <div class="cmt">“水槽包甜到发腻，深度靠更新补”</div>
+  <div class="bar"><i style="width:61%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v">—</span></div>
+    <div class="row"><span class="k">下载</span><span class="v">—</span></div>
+    <div class="note">备注：MC百科/BBSMC/B站/360均无公开页，疑似香草纪元:食旅纪行改版（母包 https://bbsmc.net/modpack/vefc ）</div>
+  </div>
+</div>
+<div class="card" data-type="生存" data-name="僵尸启示录" data-score="5.8" data-less="0">
+  <div class="top">
+    <div class="rank">#97</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">5.8</div>
+  </div>
+  <div class="name">僵尸启示录</div>
+  <div class="tags"><span class="tag type">生存</span><span class="tag">1.12.2</span></div>
+  <div class="play">芥子病毒末世守基地</div>
+  <div class="cmt">“视频比包好看，1.12老版本一堆坑”</div>
+  <div class="bar"><i style="width:58%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/zombiecraft-apocalypse" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/zombiecraft-apoca…</a> 【CurseForge】；<a class="lk-a" href="https://www.mcshuo.com/resource/98" target="_blank" rel="noopener">www.mcshuo.com/resource/98</a> 【McFun】</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/zombiecraft-apocalypse" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/zombiecraft-apoca…</a> 【CurseForge】</span></div>
+    <div class="note">备注：全名 ZombieCraft: Zombie Apocalypse；1.20.1 Forge；搬运介绍页 https://www.tanggaoyun.com/community/detail.php?id=4319</div>
+  </div>
+</div>
+<div class="card" data-type="冒险" data-name="无限战争4" data-score="5.6" data-less="0">
+  <div class="top">
+    <div class="rank">#98</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">5.6</div>
+  </div>
+  <div class="name">无限战争4</div>
+  <div class="tags"><span class="tag type">冒险</span><span class="tag">1.20.1</span></div>
+  <div class="play">挖矿砍杀阶段挑战</div>
+  <div class="cmt">“240模组堆砌，崩溃丢档劝退”</div>
+  <div class="bar"><i style="width:56%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.mcmod.cn/modpack/1018.html" target="_blank" rel="noopener">www.mcmod.cn/modpack/1018.html</a> （MC百科）／<a class="lk-a" href="https://www.xyebbs.com/resources/296" target="_blank" rel="noopener">www.xyebbs.com/resources/296</a> （资源站XyeBBS）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://pan.quark.cn/s/06e39e18755d" target="_blank" rel="noopener">pan.quark.cn/s/06e39e18755d</a> （夸克直链，导入包）</span></div>
+    <div class="note">备注：作者Sh1ntaro；B站动态 https://www.bilibili.com/opus/981411185510318084 另给懒人包 https://pan.quark.cn/s/2bbba23e42b2 、服务端 https://pan.quark.cn/s/4f011f37c451 ；B站实况 https://www.bilibili.com/video/BV1RT421z7Rf 简介夸克 https://pan.quark.cn/s/d0779076e38e</div>
+  </div>
+</div>
+<div class="card" data-type="科技" data-name="无限计划" data-score="5.2" data-less="1">
+  <div class="top">
+    <div class="rank">#99</div>
+    <div class="score" style="color:#a9b1c3;border-color:#a9b1c3">5.2<span class="star">＊</span></div>
+  </div>
+  <div class="name">无限计划</div>
+  <div class="tags"><span class="tag type">科技</span><span class="tag">1.20.1</span><span class="tag warn">资料少·推断</span></div>
+  <div class="play">科技魔法星际全家桶冲终极装</div>
+  <div class="cmt">“终极套娃恶心，差评比内容更出圈”</div>
+  <div class="bar"><i style="width:52%;background:#a9b1c3"></i></div>
+  <div class="lnk">
+    <div class="row"><span class="k">来源</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/project-infinity-0-1" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/project-infinity-0-1</a>（CurseForge）；<a class="lk-a" href="https://bbsmc.net/modpack/project-infinity-0-1" target="_blank" rel="noopener">bbsmc.net/modpack/project-infinity-0-1</a>（资源站BBSMC汉化搬运）</span></div>
+    <div class="row"><span class="k">下载</span><span class="v"><a class="lk-a" href="https://www.curseforge.com/minecraft/modpacks/project-infinity-0-1/files" target="_blank" rel="noopener">www.curseforge.com/minecraft/modpacks/project-infinity-…</a>（CurseForge）</span></div>
+    <div class="note">备注：BBSMC 为汉化搬运页，原包在 CurseForge</div>
+  </div>
+</div><div class="empty hidden" id="empty">没搜到，换个词试试。</div></main>
+<footer>榜单由 8 个子代理查资料 + 主代理汇总，链接由另 8 个子代理检索；数据截至 2026-12-23。<br>同分按名称排序，不代表官方排名。链接若失效属资源站变动，需自行到来源页找最新版。</footer>
+<script>
+const cards=[...document.querySelectorAll('.card')];
+const q=document.getElementById('q'), chips=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty');
+let cur='全部';
+function apply(){
+  const kw=q.value.trim().toLowerCase(); let n=0;
+  for(const c of cards){
+    const okType = cur==='全部' || c.dataset.type===cur;
+    const okKw = !kw || (c.dataset.name+' '+c.textContent).toLowerCase().includes(kw);
+    const show = okType && okKw;
+    c.classList.toggle('hidden', !show);
+    if(show) n++;
+  }
+  empty.classList.toggle('hidden', n>0);
+}
+q.addEventListener('input', apply);
+for(const ch of chips) ch.addEventListener('click', ()=>{ chips.forEach(x=>x.classList.remove('on')); ch.classList.add('on'); cur=ch.dataset.t; apply(); });
+</script>
+</body></html>
